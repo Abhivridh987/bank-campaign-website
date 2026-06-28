@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bank Campaign Intelligence — Outbound Campaign Conversion Scoring</title>
+  <meta name="description" content="Predict customer subscription rates for outbound banking campaigns in real-time. Enterprise-grade AI customer decision forecasting.">
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Dynamic Cursor Spotlight Overlay -->
+  <div class="cursor-glow" id="cursor-glow"></div>
+
+  <!-- Neural Net Particle Background -->
+  <canvas id="particles-canvas"></canvas>
+
+  <div class="app-shell">
+    
+    <!-- Navigation Header -->
+    <header class="navbar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">
+          <div class="logo-mark">
+            <i data-lucide="cpu" class="logo-icon"></i>
+          </div>
+          <span class="logo-text">Bank Campaign <span class="accent-text">Intelligence</span></span>
+        </a>
+        <nav class="nav-menu">
+          <a href="#hero" class="nav-link">Home</a>
+          <a href="#single-prediction" class="nav-link">Manual Predict</a>
+          <a href="#bulk-prediction" class="nav-link">Batch Analysis</a>
+          <a href="#analytics" class="nav-link">Analytics</a>
+          <a href="#playground" class="nav-link">API Playground</a>
+          <a href="#trust" class="nav-link">Security</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="#single-prediction" class="btn btn-nav-secondary">Manual</a>
+          <a href="#bulk-prediction" class="btn btn-nav-primary">Upload CSV <i data-lucide="upload" class="icon-sm"></i></a>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content">
+
+      <!-- SECTION 1: HERO -->
+      <section id="hero" class="hero-section">
+        <div class="hero-container">
+          <div class="hero-left">
+            <div class="badge-pill">
+              <span class="badge-dot"></span>
+              <span class="badge-label">ENTERPRISE-GRADE AI INFERENCE SERVER</span>
+            </div>
+            <h1 class="hero-title">
+              Predict Bank Customer Decisions <span class="gradient-text">Before They Happen</span>
+            </h1>
+            <p class="hero-subtitle">
+              Leverage custom machine learning pipelines to forecast client subscriptions, target outbound marketing resources with high precision, and maximize conversion yields.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#single-prediction" class="btn btn-lg btn-primary-glowing">
+                <span>Try Prediction</span>
+                <i data-lucide="arrow-right"></i>
+              </a>
+              <a href="#bulk-prediction" class="btn btn-lg btn-secondary">
+                <span>Upload CSV</span>
+                <i data-lucide="file-spreadsheet"></i>
+              </a>
+              <a href="#playground" class="btn btn-lg btn-tertiary">
+                <span>API Playground</span>
+                <i data-lucide="terminal"></i>
+              </a>
+            </div>
+            
+            <div class="hero-stats-panel">
+              <div class="hero-stat-card">
+                <span class="stat-number">94.8%</span>
+                <span class="stat-label">Model Accuracy (ROC-AUC)</span>
+              </div>
+              <div class="hero-stat-card">
+                <span class="stat-number">&lt; 45ms</span>
+                <span class="stat-label">Response Latency</span>
+              </div>
+              <div class="hero-stat-card">
+                <span class="stat-number">45K+</span>
+                <span class="stat-label">Historical Data Records</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="floating-dashboard-wrapper">
+              <div class="glass-container dashboard-3d" id="dashboard-3d">
+                <div class="dashboard-header">
+                  <div class="window-controls">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                  </div>
+                  <div class="dashboard-server-status">
+                    <span class="api-pulse-dot"></span>
+                    <span class="status-text">model-server-v1.4.1</span>
+                  </div>
+                </div>
+                
+                <div class="dashboard-body">
+                  <div class="telemetry-bar">
+                    <div class="telemetry-item">
+                      <span class="telemetry-lbl">METHOD</span>
+                      <span class="telemetry-val method-post">POST</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-lbl">STATUS</span>
+                      <span class="telemetry-val status-ok">200 OK</span>
+                    </div>
+                    <div class="telemetry-item">
+                      <span class="telemetry-lbl">LATENCY</span>
+                      <span class="telemetry-val" id="hero-latency-val">42ms</span>
+                    </div>
+                  </div>
+                  
+                  <div class="prediction-card-simulator">
+                    <div class="pulse-ring"></div>
+                    <div class="simulator-verdict" id="hero-prediction-txt">Will Subscribe</div>
+                    <div class="simulator-gauge-wrapper">
+                      <svg class="radial-gauge" viewBox="0 0 100 100">
+                        <circle class="gauge-bg" cx="50" cy="50" r="40"></circle>
+                        <circle class="gauge-bar-animated" id="hero-gauge-circle" cx="50" cy="50" r="40"></circle>
+                      </svg>
+                      <div class="gauge-center-text">
+                        <span class="gauge-percentage" id="hero-confidence-txt">0%</span>
+                        <span class="gauge-label">CONFIDENCE</span>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="realtime-stream">
+                    <div class="stream-line"><span class="t-cyan">INFO</span> Parsing payload: 16 customer vectors.</div>
+                    <div class="stream-line"><span class="t-violet">EXEC</span> Scaling features (joblib.Scaler)...</div>
+                    <div class="stream-line"><span class="t-emerald">SUCC</span> Random Forest prediction complete.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: SINGLE CUSTOMER PREDICTION -->
+      <section id="single-prediction" class="section-container">
+        <div class="section-header">
+          <div class="section-tag">PREDICTION INTERFACE</div>
+          <h2 class="section-title">Manual Prediction Engine</h2>
+          <p class="section-desc">
+            Manually enter a customer profile to simulate ML inference. Perfect for high-touch customer support, financial planners, and individual analysis.
+          </p>
+        </div>
+
+        <div class="prediction-grid">
+          <!-- Form Panel -->
+          <div class="glass-container form-panel">
+            <div class="panel-header">
+              <i data-lucide="sliders" class="header-icon text-blue"></i>
+              <h3>Customer Profiler Fields</h3>
+            </div>
+            
+            <form id="single-predict-form" class="profiler-form">
+              <div class="form-grid">
+                
+                <!-- Age (Slider + Number Sync) -->
+                <div class="form-group col-span-2">
+                  <div class="form-group-header">
+                    <label for="age">Age</label>
+                    <span class="value-display" id="age-val">35</span>
+                  </div>
+                  <div class="slider-input-wrapper">
+                    <input type="range" id="age" name="age" min="18" max="95" value="35" class="custom-slider">
+                    <input type="number" id="age-number" min="18" max="95" value="35" class="number-input-sync">
+                  </div>
+                </div>
+
+                <!-- Job Dropdown -->
+                <div class="form-group">
+                  <label for="job">Occupation</label>
+                  <div class="select-wrapper">
+                    <select id="job" name="job" required>
+                      <option value="management" selected>Management</option>
+                      <option value="blue-collar">Blue Collar</option>
+                      <option value="technician">Technician</option>
+                      <option value="admin">Admin / Office</option>
+                      <option value="services">Services</option>
+                      <option value="student">Student</option>
+                      <option value="retired">Retired</option>
+                      <option value="self-employed">Self Employed</option>
+                      <option value="entrepreneur">Entrepreneur</option>
+                      <option value="housemaid">Housemaid</option>
+                      <option value="unemployed">Unemployed</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+                <!-- Marital Dropdown -->
+                <div class="form-group">
+                  <label for="marital">Marital Status</label>
+                  <div class="select-wrapper">
+                    <select id="marital" name="marital" required>
+                      <option value="married" selected>Married</option>
+                      <option value="single">Single</option>
+                      <option value="divorced">Divorced</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+                <!-- Education Dropdown -->
+                <div class="form-group">
+                  <label for="education">Education Level</label>
+                  <div class="select-wrapper">
+                    <select id="education" name="education" required>
+                      <option value="secondary" selected>Secondary</option>
+                      <option value="primary">Primary</option>
+                      <option value="tertiary">Tertiary</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+                <!-- Contact Dropdown -->
+                <div class="form-group">
+                  <label for="contact">Contact Method</label>
+                  <div class="select-wrapper">
+                    <select id="contact" name="contact" required>
+                      <option value="cellular" selected>Cellular</option>
+                      <option value="telephone">Telephone</option>
+                      <option value="unknown">Unknown</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+                <!-- Balance (Currency Input) -->
+                <div class="form-group col-span-2">
+                  <label for="balance">Account Balance</label>
+                  <div class="currency-input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="text" id="balance" name="balance" value="5,000" placeholder="0" required class="currency-input">
+                    <span class="currency-suffix">USD</span>
+                  </div>
+                </div>
+
+                <!-- Toggles (Default, Housing, Loan) -->
+                <div class="form-group col-span-3 toggle-grid">
+                  <div class="toggle-control-item">
+                    <span class="toggle-label-main">Credit Default</span>
+                    <label class="switch-toggle">
+                      <input type="checkbox" id="default" name="default">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-control-item">
+                    <span class="toggle-label-main">Housing Loan</span>
+                    <label class="switch-toggle">
+                      <input type="checkbox" id="housing" name="housing">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                  <div class="toggle-control-item">
+                    <span class="toggle-label-main">Personal Loan</span>
+                    <label class="switch-toggle">
+                      <input type="checkbox" id="loan" name="loan">
+                      <span class="switch-slider"></span>
+                    </label>
+                  </div>
+                </div>
+
+                <!-- Day Picker -->
+                <div class="form-group">
+                  <label for="day">Last Contact Day</label>
+                  <div class="number-picker-wrapper">
+                    <input type="number" id="day" name="day" min="1" max="31" value="10" required class="number-picker">
+                    <div class="picker-controls">
+                      <button type="button" class="picker-btn up"><i data-lucide="chevron-up"></i></button>
+                      <button type="button" class="picker-btn down"><i data-lucide="chevron-down"></i></button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Month Dropdown -->
+                <div class="form-group">
+                  <label for="month">Last Contact Month</label>
+                  <div class="select-wrapper">
+                    <select id="month" name="month" required>
+                      <option value="jan">January</option>
+                      <option value="feb">February</option>
+                      <option value="mar">March</option>
+                      <option value="apr">April</option>
+                      <option value="may" selected>May</option>
+                      <option value="jun">June</option>
+                      <option value="jul">July</option>
+                      <option value="aug">August</option>
+                      <option value="sep">September</option>
+                      <option value="oct">October</option>
+                      <option value="nov">November</option>
+                      <option value="dec">December</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+                <!-- Duration (Slider) -->
+                <div class="form-group col-span-2">
+                  <div class="form-group-header">
+                    <label for="duration">Call Duration</label>
+                    <span class="value-display" id="duration-val">300s (5m 00s)</span>
+                  </div>
+                  <div class="slider-input-wrapper">
+                    <input type="range" id="duration" name="duration" min="0" max="3600" value="300" class="custom-slider duration-slider">
+                    <input type="number" id="duration-number" min="0" max="3600" value="300" class="number-input-sync">
+                  </div>
+                </div>
+
+                <!-- Campaign (Stepper) -->
+                <div class="form-group">
+                  <label for="campaign">Campaign Contacts</label>
+                  <div class="stepper-wrapper">
+                    <button type="button" class="stepper-btn" id="campaign-dec"><i data-lucide="minus"></i></button>
+                    <input type="number" id="campaign" name="campaign" value="2" min="1" max="50" required class="stepper-input">
+                    <button type="button" class="stepper-btn" id="campaign-inc"><i data-lucide="plus"></i></button>
+                  </div>
+                </div>
+
+                <!-- Pdays -->
+                <div class="form-group">
+                  <label for="pdays">Days Since Contact</label>
+                  <div class="info-input-wrapper">
+                    <input type="number" id="pdays" name="pdays" value="-1" required class="stepper-input">
+                    <span class="input-helper-badge" title="-1 indicates customer was not previously contacted">-1 = Never</span>
+                  </div>
+                </div>
+
+                <!-- Previous -->
+                <div class="form-group">
+                  <label for="previous">Previous Contacts</label>
+                  <input type="number" id="previous" name="previous" min="0" value="0" required class="stepper-input">
+                </div>
+
+                <!-- Poutcome -->
+                <div class="form-group">
+                  <label for="poutcome">Previous Outcome</label>
+                  <div class="select-wrapper">
+                    <select id="poutcome" name="poutcome" required>
+                      <option value="unknown" selected>Unknown</option>
+                      <option value="success">Success</option>
+                      <option value="failure">Failure</option>
+                      <option value="other">Other</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                  </div>
+                </div>
+
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-submit-prediction" id="btn-submit-single">
+                <span>Evaluate Customer Profile</span>
+                <i data-lucide="zap"></i>
+              </button>
+            </form>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="results-display-panel" id="single-result-panel">
+            <div class="glass-container result-placeholder" id="single-placeholder">
+              <div class="radar-ping">
+                <i data-lucide="scan-line" class="scanning-icon"></i>
+              </div>
+              <h4>Awaiting Inference Parameters</h4>
+              <p>Fill out the profile criteria and click evaluate to display real-time machine learning prediction results.</p>
+            </div>
+            
+            <!-- Result Output Panel (Hidden by default) -->
+            <div class="glass-container result-card hidden" id="single-actual-result">
+              <div class="result-card-header">
+                <span class="status-indicator" id="verdict-status-indicator">
+                  <span class="indicator-dot"></span>
+                  <span class="indicator-label">AI VERDICT CALIBRATED</span>
+                </span>
+                <span class="latency-label" id="single-latency-display">38ms</span>
+              </div>
+              
+              <div class="result-verdict-title">Customer Conversion Prediction</div>
+              
+              <div class="result-main-verdict" id="verdict-text">Will Subscribe</div>
+              
+              <!-- Prob Meter -->
+              <div class="verdict-probability-section">
+                <div class="probability-labels">
+                  <span>Confidence Level</span>
+                  <span id="verdict-confidence-percentage">71.0%</span>
+                </div>
+                <div class="probability-meter-track">
+                  <div class="probability-meter-bar" id="verdict-probability-bar"></div>
+                </div>
+              </div>
+
+              <!-- Confidence Circle -->
+              <div class="gauge-and-stats-row">
+                <div class="mini-gauge-container">
+                  <svg class="mini-radial" viewBox="0 0 100 100">
+                    <circle class="mini-bg" cx="50" cy="50" r="40"></circle>
+                    <circle class="mini-fill" id="verdict-mini-circle" cx="50" cy="50" r="40"></circle>
+                  </svg>
+                  <div class="mini-gauge-value" id="verdict-mini-val">71%</div>
+                </div>
+                
+                <div class="verdict-quick-stats">
+                  <div class="q-stat">
+                    <span class="q-lbl">Model Weight</span>
+                    <span class="q-val">Random Forest Ensemble</span>
+                  </div>
+                  <div class="q-stat">
+                    <span class="q-lbl">Stability Index</span>
+                    <span class="q-val text-emerald">High (&gt;90%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Explanation Panel -->
+              <div class="explanation-panel">
+                <div class="explanation-title">
+                  <i data-lucide="info" class="icon-sm text-blue"></i>
+                  <span>AI Conversion Driver Explanation</span>
+                </div>
+                <div class="explanation-body" id="verdict-explanation-txt">
+                  The primary driver for this prediction is the high Account Balance combined with an active Call Duration that exceeded the historical average conversion threshold. Housing/personal loans are not dragging down their disposable financial score.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BULK PREDICTION (BATCH ANALYSERS) -->
+      <section id="bulk-prediction" class="section-container">
+        <div class="section-header">
+          <div class="section-tag">BULK SCORING SUITE</div>
+          <h2 class="section-title">Batch Customer Analysis</h2>
+          <p class="section-desc">
+            Process multiple customer records simultaneously. Choose between manual dynamic grid insertion or upload large scale financial CSV spreadsheets.
+          </p>
+        </div>
+
+        <div class="bulk-shell">
+          <div class="bulk-tab-navigation">
+            <button class="bulk-tab-btn active" data-tab="tab-manual-entry">
+              <i data-lucide="layout-grid"></i>
+              <span>Manual Multiple Entry</span>
+            </button>
+            <button class="bulk-tab-btn" data-tab="tab-csv-upload">
+              <i data-lucide="file-spreadsheet"></i>
+              <span>CSV Spreadsheet Upload</span>
+            </button>
+          </div>
+
+          <!-- TAB 1: MANUAL MULTIPLE ENTRY -->
+          <div class="bulk-tab-content active" id="tab-manual-entry">
+            <div class="bulk-manual-workspace">
+              
+              <div class="bulk-workspace-controls">
+                <div class="controls-left">
+                  <button type="button" class="btn btn-secondary" id="btn-add-customer">
+                    <i data-lucide="plus"></i>
+                    <span>Add Customer Record</span>
+                  </button>
+                  <button type="button" class="btn btn-tertiary" id="btn-clear-all-rows">
+                    <i data-lucide="trash-2"></i>
+                    <span>Clear All</span>
+                  </button>
+                </div>
+                
+                <div class="controls-right">
+                  <button type="button" class="btn btn-primary-glowing" id="btn-predict-all-rows">
+                    <i data-lucide="play-circle"></i>
+                    <span>Run Batch Prediction</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Customer Cards Grid -->
+              <div class="bulk-cards-grid" id="bulk-cards-container">
+                <!-- Dynamically Inserted Customer Cards -->
+              </div>
+              
+              <!-- Results Section for Bulk Manual -->
+              <div class="bulk-results-section hidden" id="bulk-manual-results-panel">
+                <div class="results-table-header">
+                  <div class="table-title-group">
+                    <i data-lucide="database" class="table-header-icon text-blue"></i>
+                    <h3>Batch Scored Output</h3>
+                  </div>
+                  <div class="table-actions">
+                    <div class="search-input-wrapper">
+                      <i data-lucide="search" class="search-icon"></i>
+                      <input type="text" placeholder="Search predictions..." class="table-search" id="bulk-manual-search">
+                    </div>
+                    <div class="select-wrapper filter-select">
+                      <select id="bulk-manual-filter">
+                        <option value="all">All Verdicts</option>
+                        <option value="subscribe">Will Subscribe</option>
+                        <option value="no-subscribe">Will Not Subscribe</option>
+                      </select>
+                      <i data-lucide="filter" class="select-arrow"></i>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" id="btn-export-manual-csv">
+                      <i data-lucide="download"></i>
+                      <span>Export CSV</span>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="table-overflow-container">
+                  <table class="premium-table" id="bulk-manual-table">
+                    <thead>
+                      <tr>
+                        <th class="sortable" data-sort="index">Customer Index <i data-lucide="arrow-up-down" class="sort-icon"></i></th>
+                        <th class="sortable" data-sort="prediction">AI Verdict <i data-lucide="arrow-up-down" class="sort-icon"></i></th>
+                        <th class="sortable" data-sort="confidence">Confidence Score <i data-lucide="arrow-up-down" class="sort-icon"></i></th>
+                        <th>Status Code</th>
+                      </tr>
+                    </thead>
+                    <tbody id="bulk-manual-tbody">
+                      <!-- Scored Rows dynamically inserted here -->
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- TAB 2: CSV SPREADSHEET UPLOAD -->
+          <div class="bulk-tab-content" id="tab-csv-upload">
+            <div class="csv-upload-workspace">
+              <div class="csv-upload-grid">
+                
+                <!-- Drag/Drop Pane -->
+                <div class="glass-container upload-pane">
+                  <div class="drag-drop-zone" id="csv-drop-zone">
+                    <i data-lucide="cloud-upload" class="cloud-upload-icon"></i>
+                    <h3>Drag & Drop Financial CSV</h3>
+                    <p>Ensure file complies with model parameters schemas</p>
+                    <span class="file-browse-btn">Browse Local Files</span>
+                    <input type="file" id="csv-file-input" accept=".csv" class="hidden-input">
+                  </div>
+
+                  <!-- CSV Validation Telemetry -->
+                  <div class="csv-validation-panel hidden" id="csv-telemetry-panel">
+                    <div class="telemetry-grid">
+                      <div class="telemetry-card">
+                        <span class="tel-lbl">ROWS DETECTED</span>
+                        <span class="tel-val" id="csv-rows-count">0</span>
+                      </div>
+                      <div class="telemetry-card">
+                        <span class="tel-lbl">MISSING FIELDS</span>
+                        <span class="tel-val" id="csv-missing-count">0</span>
+                      </div>
+                      <div class="telemetry-card">
+                        <span class="tel-lbl">PARSING STATUS</span>
+                        <span class="tel-val text-emerald" id="csv-status-txt">Valid Schema</span>
+                      </div>
+                    </div>
+                    
+                    <div class="csv-action-group">
+                      <button class="btn btn-secondary" id="btn-cancel-csv">Cancel</button>
+                      <button class="btn btn-primary-glowing" id="btn-process-csv">
+                        <span>Execute CSV Scoring</span>
+                        <i data-lucide="rocket"></i>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- CSV Preview Table Panel -->
+                <div class="glass-container preview-pane">
+                  <div class="panel-header">
+                    <i data-lucide="eye" class="header-icon text-violet"></i>
+                    <h3>CSV Spreadsheet Preview (First 10 Rows)</h3>
+                  </div>
+                  <div class="preview-table-container">
+                    <div class="empty-table-placeholder" id="csv-preview-placeholder">
+                      <i data-lucide="file-text" class="placeholder-icon"></i>
+                      <p>No spreadsheet loaded. Drop a CSV in the dropzone to preview records.</p>
+                    </div>
+                    <table class="premium-table preview-table hidden" id="csv-preview-table">
+                      <thead>
+                        <!-- Dynamically filled headers -->
+                      </thead>
+                      <tbody>
+                        <!-- Dynamically filled preview rows -->
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Processing Dashboard (Hidden by default) -->
+              <div class="csv-processing-overlay hidden" id="csv-processing-panel">
+                <div class="processing-card">
+                  <div class="processing-spin"></div>
+                  <h3>Processing Matrix Inferences</h3>
+                  <p>Model executing predictions over CSV records. Please wait.</p>
+                  <div class="progress-bar-track">
+                    <div class="progress-bar-fill" id="csv-progress-bar"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CSV Results Analytics Dashboard -->
+              <div class="csv-results-dashboard-panel hidden" id="csv-results-dashboard">
+                <div class="results-dashboard-header">
+                  <div class="title-group">
+                    <i data-lucide="pie-chart" class="header-icon text-emerald"></i>
+                    <h3>Matrix Results Dashboard</h3>
+                  </div>
+                  <button class="btn btn-secondary" id="btn-export-csv-results">
+                    <i data-lucide="download"></i>
+                    <span>Export Scored CSV</span>
+                  </button>
+                </div>
+
+                <!-- Dashboard Metrics -->
+                <div class="dashboard-metrics-grid">
+                  <div class="glass-container metrics-card">
+                    <span class="m-lbl">TOTAL SCORING ROWS</span>
+                    <span class="m-val" id="csv-res-total">0</span>
+                  </div>
+                  <div class="glass-container metrics-card">
+                    <span class="m-lbl">PREDICTED SUBSCRIBERS</span>
+                    <span class="m-val text-emerald" id="csv-res-subs">0</span>
+                  </div>
+                  <div class="glass-container metrics-card">
+                    <span class="m-lbl">AVG MODEL CONFIDENCE</span>
+                    <span class="m-val" id="csv-res-conf">0.0%</span>
+                  </div>
+                  <div class="glass-container metrics-card">
+                    <span class="m-lbl">ESTIMATED CONVERSION RATE</span>
+                    <span class="m-val text-blue" id="csv-res-rate">0.0%</span>
+                  </div>
+                </div>
+
+                <!-- Dashboard Charts -->
+                <div class="dashboard-charts-layout">
+                  <div class="glass-container chart-box">
+                    <h4>Conversion Verdict Distribution</h4>
+                    <div class="chart-canvas-wrapper">
+                      <canvas id="csv-chart-distribution"></canvas>
+                    </div>
+                  </div>
+                  <div class="glass-container chart-box">
+                    <h4>Confidence Histogram Calibration</h4>
+                    <div class="chart-canvas-wrapper">
+                      <canvas id="csv-chart-confidence"></canvas>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4: ANALYTICS -->
+      <section id="analytics" class="section-container">
+        <div class="section-header">
+          <div class="section-tag">PLATFORM METRICS</div>
+          <h2 class="section-title">Telemetry Analytics</h2>
+          <p class="section-desc">
+            Monitor real-time subscription probability vectors, confidence levels, and active throughput metrics across all validation sequences.
+          </p>
+        </div>
+
+        <div class="analytics-layout">
+          <!-- Analytics Metrics Grid -->
+          <div class="analytics-metrics-panel">
+            <div class="glass-container metrics-card glow-blue">
+              <div class="card-icon-header">
+                <i data-lucide="users" class="card-icon text-blue"></i>
+                <span class="trend text-emerald">+12.4%</span>
+              </div>
+              <span class="m-lbl">Total Scored Customers</span>
+              <span class="m-val">142,890</span>
+            </div>
+
+            <div class="glass-container metrics-card glow-emerald">
+              <div class="card-icon-header">
+                <i data-lucide="user-check" class="card-icon text-emerald"></i>
+                <span class="trend text-emerald">+8.2%</span>
+              </div>
+              <span class="m-lbl">Predicted Subscribers</span>
+              <span class="m-val">41,209</span>
+            </div>
+
+            <div class="glass-container metrics-card glow-indigo">
+              <div class="card-icon-header">
+                <i data-lucide="gauge" class="card-icon text-violet"></i>
+                <span class="trend text-emerald">Optimal</span>
+              </div>
+              <span class="m-lbl">Average Inference Confidence</span>
+              <span class="m-val">84.3%</span>
+            </div>
+
+            <div class="glass-container metrics-card glow-rose">
+              <div class="card-icon-header">
+                <i data-lucide="trending-up" class="card-icon text-rose"></i>
+                <span class="trend text-emerald">+1.5%</span>
+              </div>
+              <span class="m-lbl">Conversion Efficiency</span>
+              <span class="m-val">28.8%</span>
+            </div>
+          </div>
+
+          <!-- Charts Layout -->
+          <div class="analytics-charts-grid">
+            <div class="glass-container chart-card">
+              <div class="chart-header">
+                <h3>Subscription Probability Trends</h3>
+                <span class="chart-legend"><span class="legend-dot bg-blue"></span>Subscription Rate</span>
+              </div>
+              <div class="chart-canvas-wrapper main-chart-height">
+                <canvas id="chart-probability-trends"></canvas>
+              </div>
+            </div>
+            
+            <div class="glass-container chart-card">
+              <div class="chart-header">
+                <h3>Throughput Rate (Scoring API Hits/Sec)</h3>
+                <span class="chart-legend"><span class="legend-dot bg-violet"></span>Requests</span>
+              </div>
+              <div class="chart-canvas-wrapper main-chart-height">
+                <canvas id="chart-throughput-rates"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 5: API PLAYGROUND -->
+      <section id="playground" class="section-container">
+        <div class="section-header">
+          <div class="section-tag">DEVELOPER UTILITIES</div>
+          <h2 class="section-title">API Playground & Sandbox</h2>
+          <p class="section-desc">
+            Interact directly with our REST endpoint matrix. Edit the raw payloads, execute requests, and view response headers from our production clusters.
+          </p>
+        </div>
+
+        <div class="playground-wrapper">
+          <div class="glass-container playground-card">
+            
+            <div class="playground-layout">
+              <!-- Left: Request Configuration -->
+              <div class="playground-req-column">
+                <div class="panel-header-compact">
+                  <div class="panel-header-title">
+                    <i data-lucide="code-xml" class="text-blue"></i>
+                    <span>REQUEST ROUTER</span>
+                  </div>
+                  <div class="api-env-badge">PRODUCTION</div>
+                </div>
+
+                <div class="playground-api-endpoints-nav">
+                  <button class="api-endpoint-btn active" data-endpoint="get-root">
+                    <span class="method get">GET</span>
+                    <span class="path">/</span>
+                  </button>
+                  <button class="api-endpoint-btn" data-endpoint="post-predict">
+                    <span class="method post">POST</span>
+                    <span class="path">/predict</span>
+                  </button>
+                  <button class="api-endpoint-btn" data-endpoint="post-predict-many">
+                    <span class="method post">POST</span>
+                    <span class="path">/predict-many</span>
+                  </button>
+                </div>
+
+                <!-- Code Editor Console -->
+                <div class="ide-editor-panel">
+                  <div class="ide-header">
+                    <span class="ide-tab-name">request_body.json</span>
+                    <button class="btn btn-tertiary btn-copy-request" id="btn-copy-req-json">
+                      <i data-lucide="copy" class="icon-xs"></i>
+                      <span>Copy</span>
+                    </button>
+                  </div>
+                  <textarea id="playground-request-editor" class="ide-textarea" spellcheck="false"></textarea>
+                </div>
+
+                <button class="btn btn-primary-glowing btn-execute-playground" id="btn-execute-api">
+                  <span>Send Request</span>
+                  <i data-lucide="send"></i>
+                </button>
+              </div>
+
+              <!-- Right: Response Console -->
+              <div class="playground-res-column">
+                <div class="panel-header-compact">
+                  <div class="panel-header-title">
+                    <i data-lucide="terminal" class="text-violet"></i>
+                    <span>RESPONSE LOGS</span>
+                  </div>
+                  <div class="res-status-details hidden" id="playground-status-pill">
+                    <span class="res-status-code" id="playground-status-val">200 OK</span>
+                    <span class="res-latency" id="playground-latency-val">12ms</span>
+                  </div>
+                </div>
+
+                <div class="ide-response-panel">
+                  <div class="ide-header">
+                    <span class="ide-tab-name">response.json</span>
+                  </div>
+                  <div class="ide-response-viewer" id="playground-response-viewer">
+                    <div class="response-placeholder">
+                      <i data-lucide="rss" class="pulse-icon"></i>
+                      <p>Send a request from the router to view live API response telemetry.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 6: TRUST / CERTIFICATIONS -->
+      <section id="trust" class="section-container">
+        <div class="trust-container">
+          <div class="section-tag center">PLATFORM ROBUSTNESS</div>
+          <h2 class="section-title center">Engineered for High-Frequency FinTech</h2>
+          
+          <div class="trust-grid">
+            <div class="glass-container trust-card-item">
+              <div class="card-icon-circle">
+                <i data-lucide="shield-check" class="text-emerald"></i>
+              </div>
+              <h3>Bank-Grade Security</h3>
+              <p>TLS 1.3 encryption layers wrap all inbound features arrays. Zero data storage policies preserve consumer privacy records.</p>
+            </div>
+            
+            <div class="glass-container trust-card-item">
+              <div class="card-icon-circle">
+                <i data-lucide="zap" class="text-blue"></i>
+              </div>
+              <h3>Ultra-Low Latency</h3>
+              <p>High-performance FastAPI router optimized to execute Random Forest array matrices predictions under 45ms.</p>
+            </div>
+
+            <div class="glass-container trust-card-item">
+              <div class="card-icon-circle">
+                <i data-lucide="network" class="text-violet"></i>
+              </div>
+              <h3>Scalable Clusters</h3>
+              <p>Autoscaling cloud node pools process multi-thousand row CSV arrays asynchronously, preventing CPU thread starvation.</p>
+            </div>
+
+            <div class="glass-container trust-card-item">
+              <div class="card-icon-circle">
+                <i data-lucide="brain-circuit" class="text-indigo"></i>
+              </div>
+              <h3>Calibrated Models</h3>
+              <p>Out-of-bag calibrated outputs ensure probability estimates align mathematically with actual campaign conversion rates.</p>
+            </div>
+
+            <div class="glass-container trust-card-item">
+              <div class="card-icon-circle">
+                <i data-lucide="activity" class="text-rose"></i>
+              </div>
+              <h3>Real-Time Scoring</h3>
+              <p>Dynamic scoring logic outputs client indices immediately, letting your outbound call agents pivot call queues dynamically.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- SECTION 7: FOOTER -->
+    <footer class="app-footer">
+      <div class="footer-top-grid">
+        <div class="footer-brand-info">
+          <a href="#" class="nav-logo">
+            <div class="logo-mark">
+              <i data-lucide="cpu" class="logo-icon"></i>
+            </div>
+            <span class="logo-text">Bank Campaign <span class="accent-text">Intelligence</span></span>
+          </a>
+          <p class="footer-company-desc">
+            Next-generation customer decision forecasting engines for retail banking groups, outbound sales queues, and financial marketing analysts.
+          </p>
+          <div class="company-status">
+            <span class="status-dot-green"></span>
+            <span>All systems operational</span>
+          </div>
+        </div>
+
+        <div class="footer-links-column">
+          <h4>Platform</h4>
+          <a href="#hero">Home</a>
+          <a href="#single-prediction">Single Predict</a>
+          <a href="#bulk-prediction">Batch Upload</a>
+          <a href="#analytics">Telemetry Analytics</a>
+        </div>
+
+        <div class="footer-links-column">
+          <h4>Developers</h4>
+          <a href="#playground">API Playground</a>
+          <a href="https://bank-campaign-model-server.onrender.com/docs" target="_blank">Swagger OpenAPI Docs</a>
+          <a href="https://github.com" target="_blank">Developer GitHub</a>
+          <a href="#">Security Protocol Docs</a>
+        </div>
+
+        <div class="footer-links-column">
+          <h4>Contact & Info</h4>
+          <a href="#">Enterprise Support</a>
+          <a href="#">Compliance Certification</a>
+          <a href="#">SLA Agreement</a>
+          <a href="#">Terms & Privacy</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span class="copyright">&copy; 2026 Bank Campaign Intelligence. All rights reserved. Created for MuLearn Banking Challenge.</span>
+        <div class="social-links">
+          <a href="#" class="social-icon-btn"><i data-lucide="github"></i></a>
+          <a href="#" class="social-icon-btn"><i data-lucide="twitter"></i></a>
+          <a href="#" class="social-icon-btn"><i data-lucide="slack"></i></a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    window.onload=()=>{
+      window.scroll({
+        top:0,
+        behavior:"smooth"
+      })
+    }
+  </script>
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PapaParse CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <!-- Custom JS -->
+  <script src="/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found — Bank Campaign Intelligence</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: 'Inter', sans-serif;
+      background: #050505;
+      color: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 2rem;
+      background: radial-gradient(circle at top left, rgba(59, 130, 246, 0.2), transparent 24%),
+                  radial-gradient(circle at bottom right, rgba(16, 185, 129, 0.16), transparent 24%),
+                  #050505;
+    }
+    .error-shell {
+      width: min(100%, 940px);
+      background: rgba(15, 23, 42, 0.88);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      box-shadow: 0 35px 80px rgba(15, 23, 42, 0.75);
+      border-radius: 24px;
+      padding: 3rem;
+      overflow: hidden;
+    }
+    .error-badge {
+      display: inline-flex;
+      gap: 0.5rem;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 0.75rem 1rem;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.12);
+      color: #bfdbfe;
+      border: 1px solid rgba(59, 130, 246, 0.18);
+    }
+    .error-badge span { font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; }
+    .error-title { font-size: clamp(2.5rem, 4vw, 4.2rem); line-height: 1.02; margin: 0; }
+    .error-copy { color: #cbd5e1; margin: 1.5rem 0 2rem; line-height: 1.8; font-size: 1rem; }
+    .error-grid {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
+      align-items: start;
+    }
+    .error-card {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.08);
+      border-radius: 18px;
+      padding: 1.5rem;
+      min-height: 220px;
+    }
+    .error-card h3 { margin: 0 0 0.8rem; font-size: 1.05rem; color: #e2e8f0; }
+    .error-card p { margin: 0; color: #94a3b8; font-size: 0.95rem; line-height: 1.75; }
+    .error-actions { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; border-radius: 10px; font-weight: 700; padding: 0.95rem 1.35rem; transition: transform 0.2s ease, box-shadow 0.2s ease; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #22d3ee); color: white; }
+    .btn-secondary { border: 1px solid rgba(148, 163, 184, 0.2); background: rgba(255,255,255,0.05); color: #e2e8f0; }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 35px rgba(37, 99, 235, 0.15); }
+    .code-panel {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+      border-radius: 16px;
+      padding: 1rem;
+      color: #cbd5e1;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+    .error-footnote { margin-top: 1.5rem; color: #94a3b8; font-size: 0.88rem; }
+    @media (max-width: 860px) {
+      .error-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="error-shell">
+    <div class="error-badge"><span>404 — Not Found</span></div>
+    <h1 class="error-title">Oops. That route doesn't exist.</h1>
+    <p class="error-copy">The page you tried to reach is not available on this campaign intelligence application. Navigate back to the homepage or inspect the route you requested.</p>
+    <div class="error-actions">
+      <a class="btn btn-primary" href="/">Return Home</a>
+      <a class="btn btn-secondary" href="/index.html">Open Dashboard</a>
+    </div>
+    <div class="error-grid">
+      <div class="error-card">
+        <h3>What happened?</h3>
+        <p>The server served this static fallback because the requested path could not be resolved by any route or file in the public directory.</p>
+      </div>
+      <div class="error-card">
+        <h3>How to fix it</h3>
+        <p>Check the URL for typos, use the main navigation, or use the button above to go back to the working homepage.</p>
+      </div>
+    </div>
+    <div class="code-panel">Requested path: <strong id="requested-path">/unknown</strong></div>
+    <p class="error-footnote">If you are developing locally, keep the server running and refresh after fixing the route.</p>
+  </div>
+  <script>
+    const pathEl = document.getElementById('requested-path');
+    const path = window.location.pathname || '/';
+    pathEl.textContent = path;
+  </script>
+</body>
+</html>
